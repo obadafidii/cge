@@ -1,0 +1,11 @@
+# DCE case: chain of dead values (needs iterating to a fixed point).
+# Pass 1 removes `t3` (unused). Pass 2 then removes `t2`, pass 3 removes `t1`.
+# `x` stays alive because `result` uses it.
+@main {
+  x: int = const 5;
+  t1: int = add x x;
+  t2: int = mul t1 x;
+  t3: int = sub t2 t1;
+  result: int = add x x;
+  print result;
+}

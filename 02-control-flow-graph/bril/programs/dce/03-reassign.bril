@@ -1,0 +1,13 @@
+# DCE case: dead stores - a variable is overwritten before it is read.
+# Expected (local/kill-based DCE): the first two writes to `a` are dead.
+# A purely "is it ever used" DCE will NOT catch these, since `a` is used later.
+@main {
+  a: int = const 1;
+  a: int = const 2;
+  a: int = const 3;
+  print a;
+  b: int = const 10;
+  print b;
+  b: int = add b a;
+  print b;
+}

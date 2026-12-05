@@ -1,0 +1,19 @@
+# DCE case: dead code across a branch (diamond-shaped CFG).
+# Expected (global DCE): `unused` in .left and `junk` in .right are dead.
+# `v` is defined in both branches and read at .join, so neither def is dead.
+@main {
+  a: int = const 7;
+  b: int = const 3;
+  cond: bool = lt a b;
+  br cond .left .right;
+.left:
+  v: int = add a b;
+  unused: int = mul a a;
+  jmp .join;
+.right:
+  v: int = sub a b;
+  junk: int = const 42;
+  jmp .join;
+.join:
+  print v;
+}

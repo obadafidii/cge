@@ -1,0 +1,9 @@
+# DCE case: nothing to remove (DCE must be a no-op here).
+# Every definition is used, so the output program should equal the input.
+@main {
+  a: int = const 2;
+  b: int = const 3;
+  c: int = mul a b;
+  d: int = add c a;
+  print d;
+}

@@ -1,0 +1,21 @@
+# DCE case: instructions that must NOT be removed (no false positives).
+# `print`, `call`, `store`, and `free` have side effects even though some
+# produce no value or an unused value.
+# Expected dead: only `dead: int = const 123`.
+# `r` is unused, but its `call` may have side effects, so a correct DCE
+# either keeps the call or turns it into an effect call (`call @helper x`).
+@main {
+  x: int = const 3;
+  dead: int = const 123;
+  r: int = call @helper x;
+  size: int = const 1;
+  p: ptr<int> = alloc size;
+  store p x;
+  free p;
+  print x;
+}
+
+@helper(n: int): int {
+  print n;
+  ret n;
+}

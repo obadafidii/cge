@@ -1,0 +1,79 @@
+{
+  "functions": [
+    {
+      "instrs": [
+        {
+          "dest": "a",
+          "op": "const",
+          "pos": {
+            "col": 3,
+            "row": 5
+          },
+          "type": "int",
+          "value": 4
+        },
+        {
+          "dest": "b",
+          "op": "const",
+          "pos": {
+            "col": 3,
+            "row": 6
+          },
+          "type": "int",
+          "value": 2
+        },
+        {
+          "dest": "c",
+          "op": "const",
+          "pos": {
+            "col": 3,
+            "row": 7
+          },
+          "type": "int",
+          "value": 100
+        },
+        {
+          "args": [
+            "a",
+            "b"
+          ],
+          "dest": "d",
+          "op": "mul",
+          "pos": {
+            "col": 3,
+            "row": 8
+          },
+          "type": "int"
+        },
+        {
+          "args": [
+            "a",
+            "b"
+          ],
+          "dest": "sum",
+          "op": "add",
+          "pos": {
+            "col": 3,
+            "row": 9
+          },
+          "type": "int"
+        },
+        {
+          "args": [
+            "sum"
+          ],
+          "op": "print",
+          "pos": {
+            "col": 3,
+            "row": 10
+          }
+        }
+      ],
+      "name": "main",
+      "pos": {
+        "col": 1,
+        "row": 4
+      }
+    }
+  ]
+}

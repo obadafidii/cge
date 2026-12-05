@@ -1,0 +1,20 @@
+# DCE case: dead computation inside a loop.
+# Expected: `waste` and `waste2` are computed every iteration but never used.
+# `i`, `one`, `n`, `acc`, `cond` are all live (loop-carried / used by br/print).
+@main {
+  i: int = const 0;
+  n: int = const 5;
+  one: int = const 1;
+  acc: int = const 0;
+.loop:
+  cond: bool = lt i n;
+  br cond .body .exit;
+.body:
+  acc: int = add acc i;
+  waste: int = mul i i;
+  waste2: int = add waste one;
+  i: int = add i one;
+  jmp .loop;
+.exit:
+  print acc;
+}

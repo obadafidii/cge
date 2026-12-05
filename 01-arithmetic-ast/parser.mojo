@@ -21,7 +21,7 @@ from token import (
 
 comptime Expr = Variant[NumExpr, UnaryExpr, BinaryExpr]
 comptime UnaryFn = def(mut self: Parser) thin raises -> Int
-comptime BinaryFn = def(mut self: Parser, lhs: Expr) thin raises -> Int
+comptime BinaryFn = def(mut self: Parser, token: Token) thin raises -> Tuple[Int, Int]
 
 # NOTE:
 # Currently my Mojo's skills are not the best and I have tried all possible
@@ -53,6 +53,8 @@ struct BinaryExpr(Copyable):
 # Transforms tokens into Trees (Expr)
 struct Parser:
   var _cursor: Int
+  var _peek_cursor: Int
+
   var _tokens: List[Token]
   # so the ast is actually flat as compared to it being pointer based
   var _ast: List[Expr]
@@ -66,6 +68,7 @@ struct Parser:
     self._tokens = tokens.copy()
     self._ast = List[Expr]()
     self._cursor = 0
+    self._peek_cursor = 1
     self._unary_fns = Dict[Int, UnaryFn]()
     self._binary_fns = Dict[Int, BinaryFn]()
 
@@ -73,11 +76,12 @@ struct Parser:
 
   def _registerFns(mut self):
     # register unary function
-    self._unary_fns[Plus] = Self._parse_unary_expr
-    self._unary_fns[Minus] = Self._parse_unary_expr
     self._unary_fns[Num] = Self._parse_unary_expr
 
     # register binary function
+    self._binary_fns[Plus] = Self._parse_be
+    self._binary_fns[Num] = Self._parse_be
+    self._binary_fns[Minus] = Self._parse_be
     self._binary_fns[Plus] = Self._parse_be
     self._binary_fns[Minus] = Self._parse_be
     self._binary_fns[Divide] = Self._parse_be
@@ -106,10 +110,6 @@ struct Parser:
   def _parse_expr(mut self) raises -> Int:
     # check if the current token is numeric
     var token = self._consume()
-
-    if token.kind == Num:
-      return self._parse_lit_expr(token)
-
     var unary_fn = self._unary_fns.get(token.kind)
     if unary_fn:
       var _fn = unary_fn.value()
@@ -122,12 +122,34 @@ struct Parser:
           )
         )
       )
-    else:
-      raise Error(t"token kind {token.raw} not supported")
+    if token.kind == Num:
+      return self._parse_lit_expr(token)
+
+    while token.kind != BAD or token.kind != EOF:
+      var (lhs, rhs)  = self._parse_be(token)
+      return self._track_expr(
+        Expr(
+          BinaryExpr(
+              op = token.raw,
+              lhs = lhs,
+              rhs = rhs
+          )
+        )
+      )
+    raise Error(t"token kind {token.raw} not supported")
 
   # parse binary expression using recursive descent parsing
-  def _parse_be(mut self, left: Expr) raises -> Int:
-    return -1
+  def _parse_be(mut self, token: Token) raises -> Tuple[Int, Int]:
+    var be_fn = self._binary_fns.get(token.kind)
+    if be_fn:
+      # parse left side of expression and extract it from the ast
+      # the extraction is happening because it is flattened not pointer based.
+      var lhs = self._parse_expr()
+      var expr = self._ast[lhs].copy()
+      var _fn = be_fn.value()
+      var rhs = _fn(self, token)
+      return rhs
+    raise Error("")
 
   def _parse_lit_expr(mut self, token: Token) raises -> Int:
     return self._track_expr(
@@ -137,8 +159,7 @@ struct Parser:
   # this utilizes the _unary_fns to parse unary function
   # any type of unary expression is parsed with this method
   def _parse_unary_expr(mut self) raises -> Int:
-    var idx = self._parse_expr()
-    return idx
+    return self._parse_expr()
 
   def _track_expr(mut self, var expr: Expr) -> Int:
     var node_idx = len(self._ast)
@@ -154,11 +175,32 @@ struct Parser:
     return self._peek().kind == token
 
   def _peek(self) -> Token:
-    return self._tokens[self._cursor+1]
+    return self._tokens[self._peek_cursor]
 
   def _move_cursor(mut self):
-    self._cursor += 1
+    self._cursor = self._peek_cursor
+    self._peek_cursor += 1
 
+  # print linearly to see how the ast is in the array
+  def lprint(self):
+    print("AST:")
+
+    for i in range(len(self._ast)):
+      ref expr = self._ast[i]
+
+      if expr.isa[NumExpr]():
+          ref num = expr[NumExpr]
+          print(t"{i}: NumExpr(value={num.value})")
+
+      elif expr.isa[UnaryExpr]():
+          ref unary = expr[UnaryExpr]
+          print(t"{i}: UnaryExpr(op={unary.op}, operand={unary.operand})")
+
+      elif expr.isa[BinaryExpr]():
+          ref binary = expr[BinaryExpr]
+          print(t"{i}: BinaryExpr(op={binary.op}, lhs={binary.lhs}, rhs={binary.rhs})")
+
+  # print like tre
   def pprint(self):
     print("AST")
     for i in range(len(self._ast)):
@@ -204,7 +246,7 @@ struct Parser:
 
 
 def test_parse_literals() raises:
-  var tokens: List[Token] = [Token("1", Num), Token("+", Plus), Token("1", Num)]
+  var tokens: List[Token] = [Token("2", Num), Token("+", Plus), Token("3", Num), Token("-", Minus), Token("4", Num), Token("Eof", EOF)]
   var parser = Parser(tokens)
   var _ = parser.parse()
   parser.pprint()

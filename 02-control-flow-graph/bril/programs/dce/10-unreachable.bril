@@ -1,0 +1,13 @@
+# DCE case: unreachable block after an unconditional jump.
+# Expected: the whole `.never` block (and its `dead` def) can never run.
+# Instruction-level DCE removes `dead` (it is unused); removing the block itself
+# requires a CFG-based unreachable-code pass.
+@main {
+  a: int = const 1;
+  jmp .end;
+.never:
+  dead: int = add a a;
+  print dead;
+.end:
+  print a;
+}

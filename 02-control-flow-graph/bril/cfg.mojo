@@ -1,6 +1,5 @@
-from std.io.file import open
+from bril import Code
 from types import Graph, BasicBlock, is_control_passing
-from bril import Code, parse_bril
 
 def buildx(instructions: List[Code]) raises -> Graph:
   var label = "main"
@@ -59,10 +58,3 @@ def buildx(instructions: List[Code]) raises -> Graph:
     )
   )
   return g^
-
-def main() raises:
-  var file = open("/dev/stdin", "r")
-  var raw_content = file.read()
-  var program = parse_bril(raw_content)
-  var cfg = buildx(program.functions[0].instrs)
-  print(cfg)

@@ -1,0 +1,173 @@
+{
+  "functions": [
+    {
+      "instrs": [
+        {
+          "dest": "i",
+          "op": "const",
+          "pos": {
+            "col": 3,
+            "row": 5
+          },
+          "type": "int",
+          "value": 0
+        },
+        {
+          "dest": "n",
+          "op": "const",
+          "pos": {
+            "col": 3,
+            "row": 6
+          },
+          "type": "int",
+          "value": 5
+        },
+        {
+          "dest": "one",
+          "op": "const",
+          "pos": {
+            "col": 3,
+            "row": 7
+          },
+          "type": "int",
+          "value": 1
+        },
+        {
+          "dest": "acc",
+          "op": "const",
+          "pos": {
+            "col": 3,
+            "row": 8
+          },
+          "type": "int",
+          "value": 0
+        },
+        {
+          "label": "loop",
+          "pos": {
+            "col": 1,
+            "row": 9
+          }
+        },
+        {
+          "args": [
+            "i",
+            "n"
+          ],
+          "dest": "cond",
+          "op": "lt",
+          "pos": {
+            "col": 3,
+            "row": 10
+          },
+          "type": "bool"
+        },
+        {
+          "args": [
+            "cond"
+          ],
+          "labels": [
+            "body",
+            "exit"
+          ],
+          "op": "br",
+          "pos": {
+            "col": 3,
+            "row": 11
+          }
+        },
+        {
+          "label": "body",
+          "pos": {
+            "col": 1,
+            "row": 12
+          }
+        },
+        {
+          "args": [
+            "acc",
+            "i"
+          ],
+          "dest": "acc",
+          "op": "add",
+          "pos": {
+            "col": 3,
+            "row": 13
+          },
+          "type": "int"
+        },
+        {
+          "args": [
+            "i",
+            "i"
+          ],
+          "dest": "waste",
+          "op": "mul",
+          "pos": {
+            "col": 3,
+            "row": 14
+          },
+          "type": "int"
+        },
+        {
+          "args": [
+            "waste",
+            "one"
+          ],
+          "dest": "waste2",
+          "op": "add",
+          "pos": {
+            "col": 3,
+            "row": 15
+          },
+          "type": "int"
+        },
+        {
+          "args": [
+            "i",
+            "one"
+          ],
+          "dest": "i",
+          "op": "add",
+          "pos": {
+            "col": 3,
+            "row": 16
+          },
+          "type": "int"
+        },
+        {
+          "labels": [
+            "loop"
+          ],
+          "op": "jmp",
+          "pos": {
+            "col": 3,
+            "row": 17
+          }
+        },
+        {
+          "label": "exit",
+          "pos": {
+            "col": 1,
+            "row": 18
+          }
+        },
+        {
+          "args": [
+            "acc"
+          ],
+          "op": "print",
+          "pos": {
+            "col": 3,
+            "row": 19
+          }
+        }
+      ],
+      "name": "main",
+      "pos": {
+        "col": 1,
+        "row": 4
+      }
+    }
+  ]
+}

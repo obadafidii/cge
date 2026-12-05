@@ -1,0 +1,11 @@
+# DCE case: reassignment where the first write IS used before being killed.
+# Expected: only the final `x: int = const 99` is dead (never read afterwards).
+# The first two writes must be kept, because a print reads each one.
+@main {
+  x: int = const 1;
+  print x;
+  x: int = const 2;
+  y: int = add x x;
+  print y;
+  x: int = const 99;
+}

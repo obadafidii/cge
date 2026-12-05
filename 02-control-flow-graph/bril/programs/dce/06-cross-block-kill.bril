@@ -1,0 +1,17 @@
+# DCE case: dead store that only a global/liveness-based DCE can see.
+# `x` is written in the entry block, then overwritten on BOTH paths before
+# being read, so the entry write `x: int = const 0` is dead.
+# A local (single-block) DCE will NOT remove it.
+@main {
+  x: int = const 0;
+  c: bool = const true;
+  br c .then .else;
+.then:
+  x: int = const 1;
+  jmp .end;
+.else:
+  x: int = const 2;
+  jmp .end;
+.end:
+  print x;
+}

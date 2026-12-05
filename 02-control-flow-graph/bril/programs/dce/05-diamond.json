@@ -1,0 +1,160 @@
+{
+  "functions": [
+    {
+      "instrs": [
+        {
+          "dest": "a",
+          "op": "const",
+          "pos": {
+            "col": 3,
+            "row": 5
+          },
+          "type": "int",
+          "value": 7
+        },
+        {
+          "dest": "b",
+          "op": "const",
+          "pos": {
+            "col": 3,
+            "row": 6
+          },
+          "type": "int",
+          "value": 3
+        },
+        {
+          "args": [
+            "a",
+            "b"
+          ],
+          "dest": "cond",
+          "op": "lt",
+          "pos": {
+            "col": 3,
+            "row": 7
+          },
+          "type": "bool"
+        },
+        {
+          "args": [
+            "cond"
+          ],
+          "labels": [
+            "left",
+            "right"
+          ],
+          "op": "br",
+          "pos": {
+            "col": 3,
+            "row": 8
+          }
+        },
+        {
+          "label": "left",
+          "pos": {
+            "col": 1,
+            "row": 9
+          }
+        },
+        {
+          "args": [
+            "a",
+            "b"
+          ],
+          "dest": "v",
+          "op": "add",
+          "pos": {
+            "col": 3,
+            "row": 10
+          },
+          "type": "int"
+        },
+        {
+          "args": [
+            "a",
+            "a"
+          ],
+          "dest": "unused",
+          "op": "mul",
+          "pos": {
+            "col": 3,
+            "row": 11
+          },
+          "type": "int"
+        },
+        {
+          "labels": [
+            "join"
+          ],
+          "op": "jmp",
+          "pos": {
+            "col": 3,
+            "row": 12
+          }
+        },
+        {
+          "label": "right",
+          "pos": {
+            "col": 1,
+            "row": 13
+          }
+        },
+        {
+          "args": [
+            "a",
+            "b"
+          ],
+          "dest": "v",
+          "op": "sub",
+          "pos": {
+            "col": 3,
+            "row": 14
+          },
+          "type": "int"
+        },
+        {
+          "dest": "junk",
+          "op": "const",
+          "pos": {
+            "col": 3,
+            "row": 15
+          },
+          "type": "int",
+          "value": 42
+        },
+        {
+          "labels": [
+            "join"
+          ],
+          "op": "jmp",
+          "pos": {
+            "col": 3,
+            "row": 16
+          }
+        },
+        {
+          "label": "join",
+          "pos": {
+            "col": 1,
+            "row": 17
+          }
+        },
+        {
+          "args": [
+            "v"
+          ],
+          "op": "print",
+          "pos": {
+            "col": 3,
+            "row": 18
+          }
+        }
+      ],
+      "name": "main",
+      "pos": {
+        "col": 1,
+        "row": 4
+      }
+    }
+  ]
+}

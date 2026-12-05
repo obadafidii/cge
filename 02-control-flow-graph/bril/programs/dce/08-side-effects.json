@@ -1,0 +1,139 @@
+{
+  "functions": [
+    {
+      "instrs": [
+        {
+          "dest": "x",
+          "op": "const",
+          "pos": {
+            "col": 3,
+            "row": 8
+          },
+          "type": "int",
+          "value": 3
+        },
+        {
+          "dest": "dead",
+          "op": "const",
+          "pos": {
+            "col": 3,
+            "row": 9
+          },
+          "type": "int",
+          "value": 123
+        },
+        {
+          "args": [
+            "x"
+          ],
+          "dest": "r",
+          "funcs": [
+            "helper"
+          ],
+          "op": "call",
+          "pos": {
+            "col": 3,
+            "row": 10
+          },
+          "type": "int"
+        },
+        {
+          "dest": "size",
+          "op": "const",
+          "pos": {
+            "col": 3,
+            "row": 11
+          },
+          "type": "int",
+          "value": 1
+        },
+        {
+          "args": [
+            "size"
+          ],
+          "dest": "p",
+          "op": "alloc",
+          "pos": {
+            "col": 3,
+            "row": 12
+          },
+          "type": {
+            "ptr": "int"
+          }
+        },
+        {
+          "args": [
+            "p",
+            "x"
+          ],
+          "op": "store",
+          "pos": {
+            "col": 3,
+            "row": 13
+          }
+        },
+        {
+          "args": [
+            "p"
+          ],
+          "op": "free",
+          "pos": {
+            "col": 3,
+            "row": 14
+          }
+        },
+        {
+          "args": [
+            "x"
+          ],
+          "op": "print",
+          "pos": {
+            "col": 3,
+            "row": 15
+          }
+        }
+      ],
+      "name": "main",
+      "pos": {
+        "col": 1,
+        "row": 7
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "n",
+          "type": "int"
+        }
+      ],
+      "instrs": [
+        {
+          "args": [
+            "n"
+          ],
+          "op": "print",
+          "pos": {
+            "col": 3,
+            "row": 19
+          }
+        },
+        {
+          "args": [
+            "n"
+          ],
+          "op": "ret",
+          "pos": {
+            "col": 3,
+            "row": 20
+          }
+        }
+      ],
+      "name": "helper",
+      "pos": {
+        "col": 1,
+        "row": 18
+      },
+      "type": "int"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "functions": [
+    {
+      "instrs": [
+        {
+          "dest": "a",
+          "op": "const",
+          "pos": {
+            "col": 3,
+            "row": 6
+          },
+          "type": "int",
+          "value": 1
+        },
+        {
+          "labels": [
+            "end"
+          ],
+          "op": "jmp",
+          "pos": {
+            "col": 3,
+            "row": 7
+          }
+        },
+        {
+          "label": "never",
+          "pos": {
+            "col": 1,
+            "row": 8
+          }
+        },
+        {
+          "args": [
+            "a",
+            "a"
+          ],
+          "dest": "dead",
+          "op": "add",
+          "pos": {
+            "col": 3,
+            "row": 9
+          },
+          "type": "int"
+        },
+        {
+          "args": [
+            "dead"
+          ],
+          "op": "print",
+          "pos": {
+            "col": 3,
+            "row": 10
+          }
+        },
+        {
+          "label": "end",
+          "pos": {
+            "col": 1,
+            "row": 11
+          }
+        },
+        {
+          "args": [
+            "a"
+          ],
+          "op": "print",
+          "pos": {
+            "col": 3,
+            "row": 12
+          }
+        }
+      ],
+      "name": "main",
+      "pos": {
+        "col": 1,
+        "row": 5
+      }
+    }
+  ]
+}

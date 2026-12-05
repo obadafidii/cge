@@ -1,0 +1,11 @@
+# DCE case: simple unused definitions.
+# Expected: `c` and `d` are never used and should be removed.
+# Remaining: a, b, sum, print.
+@main {
+  a: int = const 4;
+  b: int = const 2;
+  c: int = const 100;
+  d: int = mul a b;
+  sum: int = add a b;
+  print sum;
+}
